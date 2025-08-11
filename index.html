@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="author" content="Jacob Hobzek">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="css/style.css" rel="stylesheet" type="text/css">
+    <title>Magic 8 Ball</title>
+</head>
+<body>
+<div class="circle"><p id="display"></p></div>
+<script>
+const response = ["Uncertain" , "Signs point to yes." , "Signs point to no." , 
+"I'm feeling good about this." , "Ask again later." , 
+"Don't count on it." , "Outlook Good." , "Without a doubt." ]; 
+for (;;) {
+let question = prompt("Ask the fortune teller your question.")
+const randomIndex = Math.floor(Math.random() * response.length); 
+const magic8Ball = response[randomIndex];
+if (!question) 
+{alert("Please press F5 to play again");
+document.getElementById("display").innerHTML = "Press F5 to play again";
+break;
+}
+if (question) {
+document.getElementById("display").innerHTML = `${magic8Ball}`;
+playAgain = prompt("Would you like to play again? (Enter yes or no)") }
+playAgain = playAgain.toLowerCase();
+if (playAgain === "no") {
+    break;
+}
+else if (playAgain !== "yes")
+{alert("Invalid entry, please press f5 to play again");
+break; }
+}
+</script> 
+    
+</body>
+</html>
